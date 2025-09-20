@@ -1,0 +1,391 @@
+:root {
+    --color-fondo-principal: #fff8e7;
+    --color-navbar: #D2B48C;
+    --color-texto-navbar: rgb(14, 13, 13);
+    --color-boton-principal: #FFD700;
+    --color-boton-hover: #FF4500;
+    --color-exito: #32CD32;
+    --color-error: red;
+    --color-titulo: #ff0019a8;
+    --color-modal-bg: rgba(0, 0, 0, 0.7); /* Fondo del modal */
+    --color-modal-content-bg: #fff; /* Fondo del contenido del modal */
+    --color-modal-btn-bg: #20B2AA; /* Color del botón del modal */
+    --color-modal-btn-text: #fff; /* Color del texto del botón del modal */
+    --color-modal-btn-hover-bg: #3CB371; /* Color del botón del modal al pasar el ratón */
+}
+
+html, body, #root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    background-color: var(--color-fondo-principal);
+    overflow-x: hidden; /* Evitar el desplazamiento horizontal */
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--color-fondo-principal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0; /* Eliminar padding lateral */
+    margin: 0; /* Eliminar margen */
+}
+
+.navbar {
+    background-color: var(--color-navbar);
+    color: var(--color-texto-navbar);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    box-sizing: border-box; /* Asegurarse de que el padding no cause overflow */
+    margin: 0; /* Eliminar margen */
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-menu {
+    display: flex;
+    justify-content: center;
+    flex: 1;
+}
+
+.logo {
+    height: 50px;
+    width: auto;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    flex: 1;
+}
+
+.nav-link {
+    color: var(--color-texto-navbar);
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+.nav-link.hovered {
+    color: yellow;
+}
+
+.title {
+    color: var(--color-titulo);
+    text-align: center;
+    margin-top: 20px; /* Ajustar margen superior */
+    font-size: 2em;
+}
+
+.content {
+    text-align: center;
+    flex: 1;
+    padding: 10px; /* Reducir padding */
+}
+
+.carousel-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.carousel-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.custom-arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    z-index: 2;
+}
+
+.custom-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px; /* Reducir margen superior */
+    width: 70%; /* Ajustar ancho para que no ocupe tanto espacio */
+    margin: 0 auto;
+}
+
+.form-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.input-number {
+    width: 60px; /* Aumentar ancho */
+    padding: 5px; /* Añadir padding */
+    font-size: 16px; /* Aumentar tamaño de la fuente */
+    border: 1px solid #ccc; /* Añadir borde */
+    border-radius: 5px; /* Bordes redondeados */
+    text-align: center; /* Centrar texto */
+}
+
+.btn {
+    background-color: #FFA07A; /* Updated color for Añadir Comida and Añadir Bebida */
+    color: #000;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    text-align: center;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.btn img.icon {
+    margin-right: 10px;
+    width: 24px;
+    height: 24px;
+}
+
+.btn:hover {
+    background-color: #FF6347; /* Updated hover color */
+}
+
+.btn-compra {
+    background-color: #20B2AA; /* Updated color for Comprar */
+    color: white;
+    padding: 10px 30px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px; /* Reducir margen superior */
+    text-align: center;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.btn-compra img.icon {
+    margin-right: 10px;
+    width: 24px;
+    height: 24px;
+}
+
+.btn-compra:hover {
+    background-color: #3CB371; /* Updated hover color for Comprar */
+}
+
+.success-message {
+    color: var(--color-exito);
+    text-align: center;
+}
+
+.modal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--color-modal-bg); /* Fondo del modal */
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: var(--color-modal-content-bg); /* Fondo del contenido del modal */
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.modal-content label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.modal-content input {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.modal-content .btn-group {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.modal-content .btn {
+    background-color: #FFA07A;
+    color: #000;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.modal-content .btn:hover {
+    background-color: #FF6347;
+}
+
+.modal-content .btn-danger {
+    background-color: #FF6347;
+    color: #fff;
+}
+
+.modal-content .btn-primary {
+    background-color: #20B2AA;
+    color: #fff;
+}
+
+.modal-content .btn-secondary {
+    background-color: #FFD700;
+    color: #000;
+}
+
+.footer {
+    text-align: center;
+    padding: 10px; /* Reducir padding */
+    background-color: var(--color-navbar);
+    color: white;
+    margin-top: auto;
+}
+
+.section-title-menu {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0;
+    color: #1b1a19; /* Color marrón para destacar */
+}
+
+.menu-section {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 10px; /* Reducir margen superior */
+    padding: 10px; /* Reducir padding */
+    background-color: #FFF8E7; /* Color de fondo principal */
+}
+
+.menu-item {
+    max-width: 250px; /* Reducir ancho máximo */
+    margin: 20px; /* Reducir margen */
+    text-align: center;
+    flex: 1 1 250px; /* Permitir que los elementos se ajusten */
+    border: 1px solid #ddd; /* Añadir borde para separar visualmente */
+    border-radius: 10px; /* Bordes redondeados */
+    padding: 10px; /* Espaciado interno */
+    background-color: #ffffff; /* Fondo blanco para destacar */
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.menu-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.menu-image {
+    width: 100%;
+    height: auto;
+}
+
+.carousel-image {
+    width: 100%;
+    max-height: 400px; /* Ajustar altura máxima para que se ajuste sin scroll */
+    object-fit: cover;
+    border-radius: 10px; /* Opcional: para bordes redondeados */
+}
+
+.carousel {
+    margin-bottom: 10px; /* Espacio entre el carrusel y el siguiente contenido */
+}
+
+.option-btn {
+    background-color: #f9f9f9;
+    color: #8B4513;
+    padding: 10px 15px; /* Reducir padding */
+    border-radius: 10px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    width: 48%;
+    box-sizing: border-box;
+    transition: border-color 0.3s, background-color 0.3s, transform 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+.option-btn.selected {
+    border-color: #FF4500;
+    background-color: #FFDDC1;
+}
+
+.option-btn:hover {
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    transform: scale(1.05);
+}
+
+.option-btn img {
+    margin-right: 10px;
+    width: 24px;
+    height: 24px;
+}
+
+.form-section h2 {
+    color: #8B4513;
+    margin-bottom: 10px; /* Reducir margen inferior */
+    font-size: 1.5em;
+    text-align: center;
+}
